@@ -98,6 +98,8 @@ Create a `.env` file in the project root:
 cp .env.example .env
 ```
 
+A starter file is included with the expected variable names and placeholders.
+
 Then fill in the values:
 
 ```env
@@ -122,7 +124,13 @@ npx prisma migrate dev
 npx prisma generate
 ```
 
-### 7. Start the development server
+### 7. Run the test suite
+
+```bash
+npm run test
+```
+
+### 8. Start the development server
 
 ```bash
 npm run dev

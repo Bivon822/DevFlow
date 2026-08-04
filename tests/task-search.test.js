@@ -12,3 +12,16 @@ test('buildTaskSearchWhere searches both title and description case-insensitivel
     ],
   });
 });
+
+test('buildTaskSearchWhere splits repeated-whitespace terms for broader matching', () => {
+  const where = buildTaskSearchWhere('Review  Docs');
+
+  assert.deepEqual(where, {
+    OR: [
+      { title: { contains: 'Review', mode: 'insensitive' } },
+      { description: { contains: 'Review', mode: 'insensitive' } },
+      { title: { contains: 'Docs', mode: 'insensitive' } },
+      { description: { contains: 'Docs', mode: 'insensitive' } },
+    ],
+  });
+});
