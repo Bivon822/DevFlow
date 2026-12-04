@@ -22,6 +22,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   session: { strategy: "database" },
+  pages: { signIn: "/signin" },
   secret: authSecret,
   callbacks: {
     session({ session, user }) {

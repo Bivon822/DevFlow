@@ -5,7 +5,7 @@ export async function getCurrentUser() {
   const session = await auth();
 
   if (!session?.user?.id) {
-    redirect("/api/auth/signin");
+    redirect("/signin");
   }
 
   return session.user;

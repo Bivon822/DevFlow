@@ -39,7 +39,7 @@ export default async function RootLayout({
               </button>
             </form>
           ) : (
-            <Link href="/api/auth/signin" className="link-action text-sm">
+            <Link href="/signin" className="link-action text-sm">
               Sign in
             </Link>
           )}
